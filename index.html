@@ -3,88 +3,22 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENTRIX - Banco Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENTRIX | Banco Digital</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#080d18;
-color:white;
-min-height:100vh;
-}
-header{
-padding:25px 20px;
-background:#101b30;
-border-bottom:1px solid #176bff;
-}
-.logo{
-font-size:30px;
-font-weight:bold;
-color:#1685ff;
-letter-spacing:3px;
-}
-header p{color:#a9bad2;margin-top:5px}
-.container{padding:22px;max-width:600px;margin:auto}
-h2{margin-bottom:15px}
-.card{
-background:linear-gradient(135deg,#0757c9,#071b42);
-padding:25px;
-border-radius:18px;
-margin-bottom:25px;
-box-shadow:0 5px 25px #0008;
-}
-.card p{color:#c7dcff}
-.saldo{font-size:34px;font-weight:bold;margin:15px 0}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-margin-bottom:25px;
-}
-button{
-border:1px solid #197aff;
-background:#102443;
-color:white;
-padding:17px 10px;
-border-radius:12px;
-font-size:15px;
-cursor:pointer;
-}
-button:active{background:#176bff}
-button span{display:block;font-size:24px;margin-bottom:8px}
-.section{
-background:#111c30;
-padding:18px;
-border-radius:15px;
-margin-bottom:18px;
-}
-input{
-width:100%;
-padding:14px;
-margin:10px 0;
-border:1px solid #2865aa;
-border-radius:9px;
-background:#081426;
-color:white;
-}
-.primary{
-width:100%;
-background:#0878ff;
-border:none;
-font-weight:bold;
-}
-.item{
-padding:13px 0;
-border-bottom:1px solid #26364e;
-color:#cbd8eb;
-}
-footer{
-text-align:center;
-padding:25px;
-color:#8194ad;
-font-size:12px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#070d19;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px 20px}
+.logo{font-size:34px;font-weight:bold;letter-spacing:4px;color:#1685ff}
+header p{color:#aabbd1}
+.container{max-width:430px;margin:auto;padding:15px 22px 35px}
+.card{background:#101c30;border:1px solid #183b68;border-radius:18px;padding:22px;margin-bottom:18px}
+h2{margin-top:0}
+input{width:100%;padding:15px;margin:9px 0;background:#071426;color:white;border:1px solid #28558c;border-radius:10px;font-size:15px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#087bff;color:white;font-size:16px;font-weight:bold;margin-top:10px}
+.link{display:block;text-align:center;color:#58a6ff;margin-top:17px;cursor:pointer}
+.hidden{display:none}
+.small{text-align:center;color:#92a5bd;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -96,67 +30,109 @@ font-size:12px;
 
 <main class="container">
 
+<section id="login" class="card">
+<h2>Bem-vindo ao ZENTRIX</h2>
+<p>Entre na sua conta demonstrativa.</p>
+
+<input id="acesso" placeholder="E-mail ou telefone">
+<input id="senha" type="password" placeholder="Sua senha">
+
+<button onclick="entrar()">Entrar</button>
+
+<span class="link" onclick="mostrar('recuperar')">Esqueci minha senha</span>
+<span class="link" onclick="mostrar('cadastro')">Criar minha conta</span>
+</section>
+
+<section id="cadastro" class="card hidden">
+<h2>Criar conta</h2>
+<input id="nome" placeholder="Nome completo">
+<input id="telefone" type="tel" placeholder="Telefone">
+<input id="email" type="email" placeholder="E-mail">
+<input id="novaSenha" type="password" placeholder="Criar senha">
+<button onclick="cadastrar()">Cadastrar</button>
+<span class="link" onclick="mostrar('login')">Voltar ao login</span>
+</section>
+
+<section id="recuperar" class="card hidden">
+<h2>Recuperar senha</h2>
+<p>Informe seu e-mail para simular a recuperação.</p>
+<input id="emailRecuperar" type="email" placeholder="Seu e-mail">
+<button onclick="recuperar()">Continuar</button>
+<span class="link" onclick="mostrar('login')">Voltar</span>
+</section>
+
+<section id="painel" class="hidden">
 <div class="card">
+<h2>Olá, <span id="saudacao"></span>!</h2>
+<p>Bem-vindo à sua conta demonstrativa.</p>
+</div>
+
+<div class="card">
+<h2>Minha poupança</h2>
 <p>Saldo demonstrativo</p>
-<div class="saldo">R$ 5.250,00</div>
-<p>Conta de demonstração</p>
+<h2>R$ 0,00</h2>
+<p>Acompanhe rendimentos diários e mensais simulados.</p>
+<button onclick="alert('Simulador demonstrativo em breve!')">Simular rendimentos</button>
 </div>
 
+<div class="card">
 <h2>Serviços financeiros</h2>
-
-<div class="grid">
-<button onclick="aviso('Pix')"><span>💠</span>Pix</button>
-<button onclick="aviso('Transferência')"><span>↗️</span>Transferir</button>
-<button onclick="aviso('Pagamentos')"><span>💳</span>Pagar</button>
-<button onclick="aviso('Cartões')"><span>💳</span>Cartões</button>
+<button onclick="alert('Pix demonstrativo')">Pix</button>
+<button onclick="alert('Transferência demonstrativa')">Transferir</button>
+<button onclick="alert('Cartão demonstrativo')">Cartões</button>
 </div>
+<button onclick="sair()">Sair da conta</button>
+</section>
 
-<div class="section">
-<h2>Minha conta</h2>
-<p>Bem-vindo ao ZENTRIX!</p>
-<br>
-<p>Abra sua conta quando o serviço estiver oficialmente disponível.</p>
-</div>
-
-<div class="section">
-<h2>Últimas movimentações</h2>
-<div class="item">Nenhuma movimentação real.</div>
-<div class="item">Seu extrato aparecerá aqui.</div>
-</div>
-
-<div class="section">
-<h2>Cadastre seu interesse</h2>
-<input type="text" id="nome" placeholder="Seu nome">
-<input type="email" id="email" placeholder="Seu e-mail">
-<button class="primary" onclick="cadastro()">Enviar interesse</button>
-</div>
+<p class="small">ZENTRIX © 2026<br>
+Protótipo demonstrativo. Não realiza operações financeiras reais. Não utilize senhas bancárias verdadeiras.</p>
 
 </main>
 
-<footer>
-ZENTRIX © 2026 - Protótipo demonstrativo.<br>
-Não realiza operações financeiras reais.
-</footer>
-
 <script>
-function aviso(servico){
-alert(servico + ' estará disponível após a implantação dos serviços financeiros.');
+function mostrar(id){
+['login','cadastro','recuperar','painel'].forEach(x=>{
+document.getElementById(x).classList.add('hidden');
+});
+document.getElementById(id).classList.remove('hidden');
 }
-function cadastro(){
+
+function cadastrar(){
 let nome=document.getElementById('nome').value.trim();
+let telefone=document.getElementById('telefone').value.trim();
 let email=document.getElementById('email').value.trim();
-if(!nome || !email){
-alert('Preencha seu nome e e-mail.');
+let senha=document.getElementById('novaSenha').value;
+
+if(!nome||!telefone||!email||senha.length<6){
+alert('Preencha todos os campos. A senha deve ter pelo menos 6 caracteres.');
 return;
 }
+alert('Cadastro apenas demonstrativo! Nenhuma conta real foi criada.');
+document.getElementById('acesso').value=email;
+mostrar('login');
+}
+
+function entrar(){
+let acesso=document.getElementById('acesso').value.trim();
+let senha=document.getElementById('senha').value;
+if(!acesso||!senha){
+alert('Informe seu e-mail ou telefone e sua senha.');
+return;
+}
+alert('Este login é apenas demonstrativo. A autenticação segura ainda precisa ser implantada.');
+}
+
+function recuperar(){
+let email=document.getElementById('emailRecuperar').value.trim();
 if(!email.includes('@')){
-alert('Digite um e-mail válido.');
+alert('Informe um e-mail válido.');
 return;
 }
-alert('Obrigado, ' + nome + '! Este é apenas um cadastro demonstrativo. Nenhum dado foi enviado.');
+alert('Recuperação demonstrativa. Nenhum e-mail foi enviado.');
 }
+
+function sair(){mostrar('login');}
 </script>
 
 </body>
 </html>
-
