@@ -1,169 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZENTRIX - Banco Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENTRIX</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#050914;
- color:white;
+body {
+  background: #050914;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 40px 15px;
 }
-header{
- padding:25px 20px;
- text-align:center;
- background:#080f20;
- border-bottom:1px solid #087cff;
+h1 {
+  color: #168cff;
+  font-size: 38px;
 }
-.logo{
- font-size:30px;
- font-weight:bold;
- color:#168cff;
- letter-spacing:3px;
+p {
+  font-size: 19px;
 }
-header p{color:#aabbd2}
-main{max-width:480px;margin:auto;padding:20px}
-.card{
- background:#101c32;
- padding:22px;
- border-radius:16px;
- margin-bottom:20px;
- border:1px solid #183d68;
-}
-h2{color:#168cff}
-input{
- largura : 100 % ;
- preenchimento : 14 px ;
- margem : 8 px  0 ;
- raio da borda : 9 px ;
- borda : 1 px  sólida #31547e;
- fundo : #071224;
- cor : branca ;
- tamanho da fonte : 16 px ;
-}
-botão {
- largura : 100 % ;
- preenchimento : 14 px ;
- margem superior : 10 px ;
- borda : 0 ;
- raio da borda : 9 px ;
- fundo : #087cff;
- cor : branca ;
- peso da fonte : negrito ;
- tamanho da fonte : 16 px ;
-}
-. secundário { fundo :#172c49 }
-. serviços {
- exibição : grade ;
- grid-template-columns : 1 fr  1 fr ;
- espaçamento : 12 px ;
-}
-. serviço {
- fundo : #132541;
- preenchimento : 20 px  8 px ;
- raio da borda : 12 px ;
- alinhamento-do-texto : centralizado ;
- borda : 1 px  sólida #21436b;
-}
-.service span { font -size : 27px ; display : block ; margin - bottom :  8px }
-.small { color : # 9aacc5; font - size : 12px ; text-align : center }
-. oculto { exibir : nenhum }
-uma { cor :#42a5ff }
-</ estilo >
-</head>​​
-< corpo >
-
-< cabeçalho >
- < div  class = "logotipo" > ZENTRIX </ div >
- < p > Seu dinheiro, suas possibilidades. </ p >
-</ cabeçalho >
-
-< principal >
- < section  class = "card" >
-  <p>Saldo demonstrativo</p>
-  <h1>R$ 5.250,00</h1>
-  <p class="small">Conta de demonstração — sem dinheiro real</p>
- </section>
-
- <section class="card" id="inicio">
-  <h2>Bem-vindo ao ZENTRIX!</h2>
-  <p>Seu futuro financeiro começa aqui.</p>
-  <button onclick="mostrar('login')">Entrar na conta</button>
-  <button class="secondary" onclick="mostrar('cadastro')">Criar minha conta</button>
- </section>
-
- <section class="card hidden" id="login">
-  <h2>Entrar</h2>
-  <input id="emailLogin" type="email" placeholder="Seu e-mail">
-  <input id="senhaLogin" type="password" placeholder="Sua senha">
-  <button onclick="entrar()">Entrar</button>
-  <button class="secondary" onclick="mostrar('inicio')">Voltar</button>
- </section>
-
- <section class="card hidden" id="cadastro">
-  <h2>Criar conta</h2>
-  <input id="nome" placeholder="Nome completo">
-  <input id="email" type="email" placeholder="Seu e-mail">
-  <input id="telefone" type="tel" placeholder="Telefone">
-  <input id="senha" type="password" placeholder="Criar senha">
-  <button onclick="cadastrar()">Cadastrar interesse</button>
-  <button class="secondary" onclick="mostrar('inicio')">Voltar</button>
- </section>
-
- <section class="card hidden" id="painel">
-  <h2>Minha conta</h2>
-  <p id="boasVindas"></p>
-  <p>Conta demonstrativa ZENTRIX.</p>
-  <button onclick="mostrar('inicio')">Sair</button>
- </section>
-
- <section class="card">
-  <h2>Serviços financeiros</h2>
-  <div class="services">
-   <div class="service"><span>💠</span>Pix</div>
-   <div class="service"><span>↗️</span>Transferir</div>
-   <div class="service"><span>💳</span>Pagar</div>
-   <div class="service"><span>💳</span>Cartões</div>
-   <div class="service"><span>🏦</span>Poupança</div>
-   <div class="service"><span>📊</span>Extrato</div>
-  </div>
-  <p class="small">Funcionalidades demonstrativas.</p>
- </section>
-
- <section class="card">
-  <h2>Últimas movimentações</h2>
-  <p>Nenhuma movimentação real.</p>
-  <p class="small">Seu extrato aparecerá aqui quando houver integração autorizada.</p>
- </section>
-
- <p class="small">ZENTRIX © 2026 — Protótipo demonstrativo.<br>Não realiza operações financeiras reais.</p>
-</main>
-
-<script>
-function mostrar(id){
- document.querySelectorAll('main > section').forEach(s=>{
-  if(['inicio','login','cadastro','painel'].includes(s.id)){
-   s.classList.add('hidden');
-  }
- });
- document.getElementById(id).classList.remove('hidden');
-}
-function cadastrar(){
- const nome=document.getElementById('nome').value.trim();
- const email=document.getElementById('email').value.trim();
- if(!nome || !email){
-  alert('Preencha seu nome e e-mail.');
-  return;
- }
- alert('Interesse registrado nesta demonstração! Nenhuma conta real foi criada.');
-}
-function entrar(){
- alert('O acesso real ainda não está habilitado. Esta é uma demonstração.');
-}
-</script>
+</style>
+</head>
+<body>
+<h1>ZENTRIX</h1>
+<p>Seu dinheiro, suas possibilidades.</p>
+<h2>Bem-vindo ao seu banco digital!</h2>
+<p>Site em construção.</p>
 </body>
 </html>
